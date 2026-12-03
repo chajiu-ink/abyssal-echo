@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1016">
+  <title>深海回声 · HADAL 声学探测站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23ff995a'/%3E%3Cpath d='M9 23v3m6-10v17m6-24v31m6-26v20m6-15v10m6-7v4' stroke='%23101820' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="station.css">
+  <script defer src="acoustics.js"></script>
+  <script defer src="sonar.js"></script>
+  <script defer src="sequencer.js"></script>
+  <script defer src="station.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#console" aria-label="HADAL 深海声学站首页">
+        <span class="brand-mark"><i data-icon="brand"></i></span>
+        <strong>HADAL</strong><span class="station-name">深海声学站</span>
+      </a>
+      <nav aria-label="主导航">
+        <a id="nav-console" class="nav-item active" href="#console">探测台</a>
+        <a id="nav-archive" class="nav-item" href="#archive">声纹档案</a>
+      </nav>
+      <div class="utilities">
+        <button id="audio-toggle" class="utility" type="button" aria-pressed="true" aria-label="关闭声音"><i data-icon="volume"></i><span>声音开启</span></button>
+        <button id="help" class="utility help" type="button" aria-label="操作指南"><i data-icon="help"></i><span>操作指南</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="console" class="console" aria-label="深海声呐探测台">
+      <div class="viewport" data-mode="ready">
+        <div class="seascape" aria-hidden="true"></div><div class="tint" aria-hidden="true"></div>
+        <canvas id="ocean" tabindex="0" role="application" aria-label="声呐探测画面，空格发射，方向键移动，回车定位"></canvas>
+        <div class="camera-bar" aria-hidden="true">
+          <span class="live"><b></b>LIVE</span><span class="camera-name">CAM 01 <em>/</em> HYDROPHONE</span>
+          <span class="dive-id">DIVE <span id="dive-id">001</span></span>
+        </div>
+        <div class="reticle" aria-hidden="true"><b></b></div>
+        <div class="depth-scale" aria-hidden="true"></div>
+        <div class="hero-info">
+          <div class="eyebrow"><span class="orange-rule"></span><span id="hero-en">ABYSSAL ECHO</span></div>
+          <h1 id="hero-title">深海回声</h1>
+          <p id="hero-desc">发射声呐，寻找藏在深海里的生命。</p>
+        </div>
+        <button type="button" class="primary" id="ping"><i data-icon="radar"></i><span id="ping-text">启动声呐</span><kbd>SPACE</kbd></button>
+        <div class="lower-hud">
+          <span class="coords" id="coords"><i data-icon="crosshair"></i> 11°22′ N &nbsp; 142°35′ E</span>
+          <span class="field-hint" id="field-hint"></span>
+          <span class="field-bearing" aria-hidden="true"><b></b> HDG &nbsp; 087° E</span>
+        </div>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      </div>
+      <div class="instruments">
+        <div class="instrument wave">
+          <div class="wave-label"><span class="instrument-label"><i data-icon="wave"></i> 实时波形</span><small>HYDROPHONE</small></div>
+          <canvas id="waveform" aria-label="水听器实时信号波形"></canvas>
+        </div>
+        <div class="instrument depth"><span class="instrument-label"><i data-icon="depth"></i> 探测深度</span><div class="readout"><span id="depth-value">840</span><small>m</small></div></div>
+        <div class="instrument count"><span class="instrument-label"><i data-icon="collection"></i> 已采集声纹</span><div class="readout"><span id="collection-value">00</span><small>/ 03</small></div></div>
+      </div>
+    </section>
+    <section id="archive" class="archive" aria-labelledby="archive-heading">
+      <div class="section-bar">
+        <div class="section-title"><i data-icon="archive"></i><h2 id="archive-heading">声纹档案</h2><span>SIGNAL ARCHIVE</span></div>
+        <button type="button" class="journal-link" id="journal"><i data-icon="log"></i> 航行日志</button>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+  <div class="sr" id="announcer" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="dialog"><div class="modal-inner"><button type="button" class="close" aria-label="关闭"><i data-icon="close"></i></button><div id="modal-body"></div></div></dialog>
+</body>
+</html>
